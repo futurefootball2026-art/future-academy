@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#06141F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Future Academy" />
+  <title>أكاديمية فيوتشر لكرة القدم — Future Academy</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <style>
+    :root {
+      --bg: #06141F;
+      --surface: #0D2233;
+      --surface-2: #132F46;
+      --text: #F4F7FA;
+      --muted: #9EB3C4;
+      --green: #1DB954;
+      --gold: #D4AF37;
+      --danger: #EF4444;
+      --warn: #F59E0B;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(6, 20, 31, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--gold);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #041309;
+      border-color: transparent;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #161002;
+      border-color: transparent;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #FCA5A5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .grid-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-kpis {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--gold);
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .row:last-child {
+      border-bottom: none;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .ok { background: rgba(29, 185, 84, 0.18); color: #6EE7B7; }
+    .warn { background: rgba(245, 158, 11, 0.18); color: #FCD34D; }
+    .bad { background: rgba(239, 68, 68, 0.18); color: #FCA5A5; }
+
+    .seg {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--bg);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .seg button.active {
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(6, 20, 31, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      padding: 6px 2px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .hidden { display: none; }
+    .muted { color: var(--muted); font-size: 12px; }
+    h2, h3 { margin: 0 0 8px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="logo.png" alt="شعار أكاديمية فيوتشر لكرة القدم" onerror="this.style.display='none'" />
+      <div>
+        <div class="brand-title">أكاديمية فيوتشر لكرة القدم</div>
+        <div class="brand-sub" id="roleLabel">Future Academy • وضع الإدارة</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn" id="toggleRoleBtn">عرض ولي الأمر</button>
+      <button class="btn btn-gold" id="exportBtn">تصدير JSON</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- الرئيسية -->
+    <section id="tab-home">
+      <div class="grid-kpis" id="kpis"></div>
+      <div class="card">
+        <h2>ملخص الأكاديمية الخاص</h2>
+        <p class="muted">إدارة داخلية خاصة بأكاديمية فيوتشر لكرة القدم: الحضور والغياب، الأقساط الشهرية، ملفات اللاعبين، والإعلانات مع حفظ تلقائي على الجهاز.</p>
+      </div>
+      <div class="card">
+        <h3>النسخ الاحتياطي واستعادة البيانات</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+          <label class="btn btn-primary" style="cursor:pointer;">
+            استيراد ملف JSON
+            <input type="file" id="importInput" accept="application/json" class="hidden" />
+          </label>
+          <button class="btn btn-danger" id="resetBtn">إعادة ضبط البيانات الافتراضية</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- الحضور والغياب -->
+    <section id="tab-attendance" class="hidden">
+      <div class="card">
+        <h2>سجل الحضور والغياب</h2>
+        <div class="row">
+          <input type="date" id="attendanceDate" style="max-width:210px;" />
+          <span class="muted" id="attendanceStats"></span>
+        </div>
+        <div id="attendanceList"></div>
+      </div>
+    </section>
+
+    <!-- الأقساط الشهرية -->
+    <section id="tab-payments" class="hidden">
+      <div class="card">
+        <h2>الأقساط الشهرية</h2>
+        <div class="row">
+          <input type="month" id="feeMonth" style="max-width:210px;" />
+          <span class="muted" id="paymentStats"></span>
+        </div>
+        <div id="paymentsList"></div>
+      </div>
+    </section>
+
+    <!-- اللاعبون -->
+    <section id="tab-players" class="hidden">
+      <div class="card">
+        <h2>إضافة لاعب جديد</h2>
+        <div class="form-grid" id="adminPlayerForm">
+          <input type="text" id="playerName" placeholder="اسم اللاعب" />
+          <input type="text" id="playerGroup" placeholder="الفئة العمرية (مثال: 2017)" />
+          <input type="number" id="playerFee" placeholder="القسط الشهري" value="50" />
+          <button class="btn btn-primary" id="addPlayerBtn">إضافة لاعب</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>قائمة اللاعبين</h3>
+        <div id="playersList"></div>
+      </div>
+    </section>
+
+    <!-- الإعلانات -->
+    <section id="tab-notices" class="hidden">
+      <div class="card">
+        <h2>نشر إعلان داخلي</h2>
+        <div id="adminNoticeForm">
+          <input type="text" id="noticeTitle" placeholder="عنوان الإعلان" style="margin-bottom:8px;" />
+          <textarea id="noticeBody" rows="3" placeholder="تفاصيل التمرين أو التنبيه لأولياء الأمور..." style="margin-bottom:8px;"></textarea>
+          <button class="btn btn-primary" id="addNoticeBtn">نشر الإعلان</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>الإعلانات الحالية</h3>
+        <div id="noticesList"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="home">🏠<span>الرئيسية</span></button>
+    <button class="nav-btn" data-tab="attendance">📋<span>الحضور</span></button>
+    <button class="nav-btn" data-tab="payments">💳<span>الأقساط</span></button>
+    <button class="nav-btn" data-tab="players">⚽<span>اللاعبون</span></button>
+    <button class="nav-btn" data-tab="notices">📢<span>الإعلانات</span></button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = "future_academy_private_v1";
+    const defaultData = {
+      isParentView: false,
+      players: [
+        { id: 1, name: "آدم المنصوري", group: "2017", fee: 50 },
+        { id: 2, name: "يوسف الشريف", group: "2017", fee: 50 },
+        { id: 3, name: "كريم بن علي", group: "2019", fee: 45 }
+      ],
+      attendance: {},
+      payments: {},
+      notices: [
+        { id: 1, title: "موعد التمرين الأسبوعي", body: "يرجى الحضور قبل الموعد بـ 15 دقيقة مع الالتزام بالزي الرسمي للأكاديمية." }
+      ]
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultData, ...JSON.parse(raw) } : structuredClone(defaultData);
+      } catch {
+        return structuredClone(defaultData);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const monthStr = new Date().toISOString().slice(0, 7);
+    const attendanceDateEl = document.getElementById("attendanceDate");
+    const feeMonthEl = document.getElementById("feeMonth");
+    attendanceDateEl.value = todayStr;
+    feeMonthEl.value = monthStr;
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        document.querySelectorAll("main > section").forEach(sec => sec.classList.add("hidden"));
+        document.getElementById("tab-" + tab).classList.remove("hidden");
+      });
+    });
+
+    document.getElementById("toggleRoleBtn").addEventListener("click", () => {
+      state.isParentView = !state.isParentView;
+      saveState();
+    });
+
+    document.getElementById("addPlayerBtn").addEventListener("click", () => {
+      const name = document.getElementById("playerName").value.trim();
+      const group = document.getElementById("playerGroup").value.trim() || "عام";
+      const fee = Number(document.getElementById("playerFee").value) || 0;
+      if (!name) return;
+      state.players.push({ id: Date.now(), name, group, fee });
+      document.getElementById("playerName").value = "";
+      saveState();
+    });
+
+    document.getElementById("addNoticeBtn").addEventListener("click", () => {
+      const title = document.getElementById("noticeTitle").value.trim();
+      const body = document.getElementById("noticeBody").value.trim();
+      if (!title || !body) return;
+      state.notices.unshift({ id: Date.now(), title, body });
+      document.getElementById("noticeTitle").value = "";
+      document.getElementById("noticeBody").value = "";
+      saveState();
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "future-academy-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("importInput").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        state = { ...defaultData, ...parsed };
+        saveState();
+      } catch {
+        alert("تعذر قراءة ملف JSON.");
+      }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (confirm("هل تريد إعادة ضبط البيانات الافتراضية؟")) {
+        state = structuredClone(defaultData);
+        saveState();
+      }
+    });
+
+    attendanceDateEl.addEventListener("change", renderAttendance);
+    feeMonthEl.addEventListener("change", renderPayments);
+
+    function renderAll() {
+      const parent = state.isParentView;
+      document.getElementById("roleLabel").textContent = parent ? "Future Academy • عرض ولي الأمر" : "Future Academy • وضع الإدارة";
+      document.getElementById("toggleRoleBtn").textContent = parent ? "وضع الإدارة" : "عرض ولي الأمر";
+      document.getElementById("adminPlayerForm").style.display = parent ? "none" : "grid";
+      document.getElementById("adminNoticeForm").style.display = parent ? "none" : "block";
+
+      const d = attendanceDateEl.value || todayStr;
+      const m = feeMonthEl.value || monthStr;
+      const dayMap = state.attendance[d] || {};
+      const monthMap = state.payments[m] || {};
+
+      const presentCount = Object.values(dayMap).filter(v => v === "present").length;
+      const paidCount = Object.values(monthMap).filter(v => v === "paid").length;
+
+      document.getElementById("kpis").innerHTML = `
+        <div class="card"><div class="kpi-label">عدد اللاعبين</div><div class="kpi-value">${state.players.length}</div></div>
+        <div class="card"><div class="kpi-label">حضور اليوم</div><div class="kpi-value">${presentCount}</div></div>
+        <div class="card"><div class="kpi-label">أقساط مدفوعة</div><div class="kpi-value">${paidCount}</div></div>
+        <div class="card"><div class="kpi-label">الإعلانات</div><div class="kpi-value">${state.notices.length}</div></div>
+      `;
+
+      renderAttendance();
+      renderPayments();
+      renderPlayers();
+      renderNotices();
+    }
+
+    function renderAttendance() {
+      const d = attendanceDateEl.value || todayStr;
+      const dayMap = state.attendance[d] || {};
+      const present = Object.values(dayMap).filter(v => v === "present").length;
+      document.getElementById("attendanceStats").textContent = `حاضر: ${present} من ${state.players.length}`;
+
+      document.getElementById("attendanceList").innerHTML = state.players.map(p => {
+        const status = dayMap[p.id] || "none";
+        return `
+          <div class="row">
+            <div><strong>${p.name}</strong><div class="muted">فئة ${p.group}</div></div>
+            <div class="seg">
+              <button class="${status === "present" ? "active" : ""}" onclick="setAttendance('${d}', ${p.id}, 'present')">حاضر</button>
+              <button class="${status === "absent" ? "active" : ""}" onclick="setAttendance('${d}', ${p.id}, 'absent')">غائب</button>
+              <button class="${status === "excused" ? "active" : ""}" onclick="setAttendance('${d}', ${p.id}, 'excused')">معذور</button>
+            </div>
+          </div>
+        `;
+      }).join("") || `<p class="muted">لا يوجد لاعبون بعد.</p>`;
+    }
+
+    function renderPayments() {
+      const m = feeMonthEl.value || monthStr;
+      const monthMap = state.payments[m] || {};
+      const paid = Object.values(monthMap).filter(v => v === "paid").length;
+      document.getElementById("paymentStats").textContent = `مدفوع: ${paid} من ${state.players.length}`;
+
+      document.getElementById("paymentsList").innerHTML = state.players.map(p => {
+        const status = monthMap[p.id] || "pending";
+        const badge = status === "paid" ? '<span class="badge ok">مدفوع</span>' : status === "late" ? '<span class="badge bad">متأخر</span>' : '<span class="badge warn">قيد الانتظار</span>';
+        return `
+          <div class="row">
+            <div><strong>${p.name}</strong><div class="muted">القسط: ${p.fee}</div></div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              ${badge}
+              ${state.isParentView ? "" : `
+                <button class="btn btn-primary" onclick="setPayment('${m}', ${p.id}, 'paid')">تأكيد الدفع</button>
+                <button class="btn" onclick="setPayment('${m}', ${p.id}, 'late')">متأخر</button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join("") || `<p class="muted">لا يوجد لاعبون بعد.</p>`;
+    }
+
+    function renderPlayers() {
+      document.getElementById("playersList").innerHTML = state.players.map(p => `
+        <div class="row">
+          <div><strong>${p.name}</strong><div class="muted">الفئة: ${p.group} • القسط: ${p.fee}</div></div>
+          ${state.isParentView ? "" : `<button class="btn btn-danger" onclick="removePlayer(${p.id})">حذف</button>`}
+        </div>
+      `).join("") || `<p class="muted">لا يوجد لاعبون مسجلون.</p>`;
+    }
+
+    function renderNotices() {
+      document.getElementById("noticesList").innerHTML = state.notices.map(n => `
+        <div class="row" style="align-items:flex-start;">
+          <div><strong>${n.title}</strong><div class="muted" style="margin-top:4px;">${n.body}</div></div>
+          ${state.isParentView ? "" : `<button class="btn btn-danger" onclick="removeNotice(${n.id})">حذف</button>`}
+        </div>
+      `).join("") || `<p class="muted">لا توجد إعلانات حالياً.</p>`;
+    }
+
+    window.setAttendance = (d, id, val) => {
+      if (state.isParentView) return;
+      state.attendance[d] = state.attendance[d] || {};
+      state.attendance[d][id] = val;
+      saveState();
+    };
+
+    window.setPayment = (m, id, val) => {
+      if (state.isParentView) return;
+      state.payments[m] = state.payments[m] || {};
+      state.payments[m][id] = val;
+      saveState();
+    };
+
+    window.removePlayer = (id) => {
+      if (state.isParentView) return;
+      state.players = state.players.filter(p => p.id !== id);
+      saveState();
+    };
+
+    window.removeNotice = (id) => {
+      if (state.isParentView) return;
+      state.notices = state.notices.filter(n => n.id !== id);
+      saveState();
+    };
+
+    renderAll();
+  </script>
+</body>
+</html>
